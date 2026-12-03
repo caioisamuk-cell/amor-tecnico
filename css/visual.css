@@ -1,0 +1,42 @@
+/* Etapa 10: palco de visual novel; arte substituível na etapa 11. */
+#school-stage{display:none;position:absolute;inset:0;pointer-events:none;align-items:flex-end;justify-content:center;padding-bottom:min(34vh,260px)}
+.vn-talking #school-stage{display:flex}
+#stage{min-height:0;overflow:hidden}
+.portrait.show{position:relative;width:min(440px,80vw);height:min(65dvh,650px);background:none;border:0;border-radius:0;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.vn-sprite{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 16px #171b3640)}
+.vn-placeholder{align-self:center;max-width:85%;padding:20px;border:1px dashed #fff9;border-radius:18px;background:#171b3680;color:white;font:600 1rem system-ui;text-align:center}
+[hidden]{display:none!important}
+#dialog,#sc-talk{background:linear-gradient(135deg,#fff9fcf5,#fce5f1f5);color:#34223e;border:2px solid #f3a8cb;box-shadow:0 8px 30px #1a122e44;border-radius:20px}
+#speaker,#tk-name{background:#a63e77;color:white;border-radius:12px;padding:6px 16px;font-weight:750}
+#tk-name{display:inline-block;margin-top:-30px;position:relative;max-width:100%}
+#more{color:#a63e77}
+#choices .btn,#tk-opts .btn{background:#fff4fa;color:#51294a;border:1px solid #d99dbd;box-shadow:0 3px 12px #35223e22}
+#choices .btn:hover,#tk-opts .btn:hover{background:#f9cfe4}
+#screen-school.vn-talking{justify-content:flex-end;padding:12px}
+#screen-school.vn-talking>.panel{position:relative;width:min(960px,96vw);max-height:52dvh;padding:14px;background:#171b36dd;overflow:auto}
+.vn-talking #sc-head,.vn-talking #sc-chapter,.vn-talking #sc-msg,.vn-talking #sc-ev,.vn-talking #sc-skip{display:none}
+.vn-talking #sc-talk{margin-top:18px;padding:14px}
+.vn-talking #tk-line{min-height:2em;line-height:1.5}
+.vn-talking #tk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px}
+.vn-talking #tk-opts .btn{padding:8px 12px;font-size:.9rem}
+.vn-line{animation:fade .25s both}
+@media(max-width:600px){#school-stage{padding-bottom:42dvh}.portrait.show{height:48dvh}#screen-school.vn-talking>.panel{max-height:58dvh}.vn-talking #tk-opts{grid-template-columns:1fr}}
+
+/* Etapa 11B: gradação de cor por horário; somente o fundo é afetado. */
+#bg{transition:filter .65s ease,opacity .6s ease}
+#bg[data-light="0"]{filter:brightness(.86) saturate(.86) sepia(.12)}
+#bg[data-light="1"]{filter:brightness(1.04) saturate(1.02)}
+#bg[data-light="2"]{filter:brightness(1.08) saturate(1.05)}
+#bg[data-light="3"]{filter:brightness(.97) sepia(.20) saturate(1.15)}
+#bg[data-light="4"]{filter:brightness(.69) sepia(.35) saturate(1.25)}
+#bg[data-light="5"]{filter:brightness(.48) saturate(.65) sepia(.25) hue-rotate(165deg)}
+#veil.veil{background:linear-gradient(to top,rgba(14,12,34,.65),transparent 70%)}
+@media(prefers-reduced-motion:reduce){#bg{transition:none}}
+
+/* Acabamento final */
+#cat-list summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
+.cat-avatar{width:64px;height:72px;object-fit:contain;object-position:bottom;background:linear-gradient(145deg,#604969,#272344);border-radius:10px;flex:none}
+#cat-list summary span:not(.tag){flex:1;min-width:120px}#cat-list summary small{display:block}
+#tk-stage{color:#59354f;font-weight:600}#tk-line{overflow-wrap:anywhere}#dialog{box-shadow:0 12px 38px #16132d80}#hud{z-index:1}
+#stage .portrait.show{height:100%;max-height:65dvh}#school-stage .portrait.show{width:min(480px,90vw)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

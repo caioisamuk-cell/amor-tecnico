@@ -1,0 +1,13 @@
+11E.1: 9 novos fundos, reutilizados com fundos escolares para 60 cenas. Seleção inicial de humor nos diálogos; sprites alternativos ainda não produzidos, fallback neutro.
+
+11E.2 lote 1: seis sprites happy; demais humores usam o sprite base. Arte alternativa pode variar em detalhes.
+
+11E.2 lote 3: 12 sprites felizes masculinos; 30 expressoes felizes no total.
+
+11E.2 lote 4: 18 sprites sad femininos; 48 expressoes alternativas no total. Prancha recortada, com variacoes de roupa e tracos.
+
+11E.2 lote 6: 18 sprites angry femininos. Respostas com delta <= -5 usam angry para personagens femininas; demais negativas usam sad. 78 alternativas.
+
+Lote 7: 12 sprites masculinos angry; irritacao habilitada para todos.
+
+Lote 8: 18 sprites surprised femininos; surpresa em eventos especiais com resultado intermediario (g=3). Fallback original para demais personagens.

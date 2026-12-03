@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMOR TÉCNICO</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/visual.css">
+</head>
+<body>
+<div id="bg" class="bg"></div>
+<div id="veil" class="veil"></div>
+
+<section id="screen-title" class="screen active">
+  <p class="welcome">BEM-VINDO À ETEC DE GUARULHOS!</p>
+  <h1 class="logo">AMOR<br>TÉCNICO</h1>
+  <div class="menu">
+    <button id="btn-continue" class="btn">Continuar jogo</button>
+    <button id="btn-new" class="btn primary">Novo jogo</button>
+    <button id="btn-catalog" class="btn">Catálogo de personagens</button>
+    <button id="btn-manage" class="btn">Gerenciar progresso</button>
+    <button id="btn-erase" class="btn ghost">Apagar progresso</button>
+  </div>
+</section>
+
+<section id="screen-setup" class="screen">
+  <form id="setup-form" class="panel" autocomplete="off">
+    <h2>Quem é você?</h2>
+    <label for="inp-name">Nome do protagonista</label>
+    <input id="inp-name" maxlength="16" required placeholder="Digite seu nome">
+    <fieldset><legend>Gênero (não muda durante a partida)</legend>
+      <label class="opt"><input type="radio" name="gender" value="M" required><span>Masculino</span></label>
+      <label class="opt"><input type="radio" name="gender" value="F"><span>Feminino</span></label>
+    </fieldset>
+    <fieldset><legend>Turno inicial</legend>
+      <label class="opt"><input type="radio" name="shift" value="manha" required><span>Manhã</span></label>
+      <label class="opt"><input type="radio" name="shift" value="tarde"><span>Tarde</span></label>
+      <label class="opt"><input type="radio" name="shift" value="noite"><span>Noite</span></label>
+    </fieldset>
+    <p id="setup-err" class="err" role="alert"></p>
+    <div class="row">
+      <button type="button" id="btn-back" class="btn ghost">Voltar</button>
+      <button type="submit" class="btn primary">Começar</button>
+    </div>
+  </form>
+</section>
+
+<section id="screen-catalog" class="screen">
+  <div class="panel wide">
+    <h2>Catálogo de personagens</h2>
+    <div class="row filters" id="cat-filters"></div>
+    <p id="cat-info" class="muted"></p>
+    <div id="cat-list"></div>
+    <div class="row"><button id="cat-back" class="btn primary">Voltar</button></div>
+  </div>
+</section>
+
+<section id="screen-game" class="screen">
+  <div id="hud"><span id="hud-chapter"></span><span id="hud-place"></span></div>
+  <div id="stage"><div id="portrait" class="portrait"></div></div>
+  <div id="dialog" tabindex="0" aria-live="polite">
+    <div id="speaker"></div>
+    <p id="text"></p>
+    <span id="more" class="more">▼</span>
+  </div>
+  <div id="choices"></div>
+</section>
+
+<section id="screen-end" class="screen">
+  <div class="panel">
+    <h2>Fim da introdução</h2>
+    <p id="end-summary"></p>
+    <p class="muted">O catálogo de 30 personagens está disponível no menu principal. Entre na rotina escolar para conhecer personagens, desenvolver amizades e desbloquear eventos.</p>
+    <div class="row">
+      <button id="btn-school" class="btn primary">Entrar na rotina</button>
+      <button id="btn-replay" class="btn">Rever introdução</button>
+      <button id="btn-menu" class="btn primary">Menu principal</button>
+    </div>
+  </div>
+</section>
+
+<section id="screen-school" class="screen">
+  <div id="school-stage" aria-hidden="true"><div id="school-portrait" class="portrait"></div></div>
+  <div class="panel wide">
+    <p id="sc-chapter" class="eyebrow"></p><h2 id="sc-head"></h2>
+    <div id="sc-plan">
+      <p>Como será seu dia?</p>
+      <div id="sc-plans" class="col"></div>
+      <div id="sc-shift" class="col"></div>
+      <p id="sc-hint" class="muted"></p>
+    </div>
+    <div id="sc-map">
+      <div id="sc-places" class="grid"></div>
+      <p id="sc-msg"></p>
+      <p id="sc-ev" class="ev"></p>
+      <div id="sc-ex" class="col"></div>
+      <div id="sc-who" class="col"></div>
+      <div id="sc-talk" style="display:none">
+        <b id="tk-name"></b>
+        <div class="bar"><i id="tk-bar"></i></div><small id="tk-stage"></small>
+        <p id="tk-line"></p><div id="tk-opts" class="col"></div>
+      </div>
+      <button id="sc-skip" class="btn primary"></button>
+    </div>
+    <div class="row"><button id="sc-rels" class="btn">Relacionamentos</button><button id="sc-social" class="btn">Vida social</button><button id="sc-finais" class="btn">Finais</button><button id="sc-menu" class="btn ghost">Menu principal</button></div>
+  </div>
+</section>
+
+<div id="rels" class="modal"><div class="panel wide"><h2>Relacionamentos</h2><div id="rels-list"></div><div class="row"><button id="rels-close" class="btn primary">Fechar</button></div></div></div>
+
+<div id="social" class="modal"><div class="panel wide"><h2>Vida social</h2><div id="social-body"></div><div class="row"><button id="social-close" class="btn primary">Fechar</button></div></div></div>
+
+<div id="chapter" class="modal"><div class="panel"><h2 id="ch-t"></h2><p id="ch-p"></p><div class="row"><button id="ch-ok" class="btn primary">Continuar</button></div></div></div>
+
+<section id="screen-ending" class="screen">
+  <div class="panel wide"><h2 id="en-title"></h2><p id="en-text"></p>
+    <div class="row"><button id="en-ok" class="btn primary">Continuar a jornada</button></div></div>
+</section>
+
+<div id="finais" class="modal"><div class="panel wide"><h2>Finais</h2><div id="finais-body"></div><div class="row"><button id="finais-close" class="btn primary">Fechar</button></div></div></div>
+
+<div id="manage" class="modal"><div class="panel">
+  <h2>Gerenciar progresso</h2><p id="mg-info"></p><p id="mg-err" class="err"></p>
+  <div class="col">
+    <button id="mg-export" class="btn">Exportar save (arquivo .json)</button>
+    <label class="btn">Importar save<input id="mg-import" type="file" accept=".json,application/json" hidden></label>
+    <button id="mg-erase" class="btn ghost">Apagar progresso</button>
+  </div>
+  <div class="row"><button id="mg-close" class="btn primary">Fechar</button></div>
+</div></div>
+
+<div id="toast" role="status"></div>
+<div id="confirm" class="modal"><div class="panel">
+  <p>Apagar todo o progresso salvo? Isso não pode ser desfeito.</p>
+  <div class="row"><button id="c-no" class="btn">Cancelar</button><button id="c-yes" class="btn primary">Apagar</button></div>
+</div></div>
+
+<script src="js/save.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/chapters.js"></script>
+<script src="js/relationships.js"></script>
+<script src="js/reputation.js"></script>
+<script src="js/rumors.js"></script>
+<script src="js/events.js"></script>
+<script src="js/endings.js"></script>
+<script src="js/dialogues.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/school.js"></script>
+<script src="js/progress.js"></script>
+</body>
+</html>
